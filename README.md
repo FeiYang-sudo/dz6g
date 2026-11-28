@@ -30,6 +30,7 @@
 
 ```bash
 git clone git@github.com:FeiYang-sudo/dz6g.git /var/www/dz6g
+mv /var/www/dz6g/site/* /var/www/dz6g/    # 站点内容在 site/ 下
 # 按 apache/README.md 重新启用站点配置
 ```
 
@@ -37,57 +38,50 @@ git clone git@github.com:FeiYang-sudo/dz6g.git /var/www/dz6g
 
 | 页面 | 路径 | 说明 |
 |---|---|---|
-| 主页 | `/index.html` | 四屏滚动：学校概况 / 办学理念 / 师资管理 / 联系 |
-| 通知公告 | `/tz.html` | 公告列表 |
-| 资料下载 | `/my.html` | 下载入口 |
-| **校园墙存档** | `/moments/` | 论坛关闭前的帖子只读快照（7 主题 + 公告） |
-| **往期回顾** | `/archive/` | 历史版本主页（v1 初代 / v2 / v3 / 邮箱动画彩蛋） |
-| App 下载 | `/dl/` | 安卓客户端下载页 |
-| 邮件动画 | `/mail-anim-demo.html` | 邮件界面的动效演示 |
-| 下架通知 | `/docs/` | 早期方案遗留的独立通知页 |
+| 主页 | `site/index.html` | 四屏滚动：学校概况 / 办学理念 / 师资管理 / 联系 |
+| 通知公告 | `site/tz.html` | 公告列表 |
+| 资料下载 | `site/my.html` | 下载入口 |
+| **校园墙存档** | `site/moments/` | 论坛关闭前的帖子只读快照（7 主题 + 公告） |
+| **往期回顾** | `site/archive/` | 历史版本主页（v1 初代 / v2 / v3 / 邮箱动画彩蛋） |
+| App 下载 | `site/dl/` | 安卓客户端下载页 |
+| 邮件动画 | `site/mail-anim-demo.html` | 邮件界面的动效演示 |
+| 下架通知 | `site/docs/` | 早期方案遗留的独立通知页 |
 
 主页上的「下架浮层」由 `notice-overlay.html` 注入（用 `<!-- DZ6G-NOTICE-START/END -->` 包裹，可整段移除）。
 
 ---
 
-## 目录结构
+## 目录结构（按作用分类）
 
 ```
-.
-├── index.html              主页（含下架浮层）
-├── tz.html / my.html       公告页 / 下载页
-├── notice-overlay.html     下架浮层（独立文件）
-├── mail-anim-demo.html     邮件动效演示
-├── dz6g-mail-anim.css      上面的样式
-├── index.php robots.txt sitemap.xml
+├── site/                    ← 网站本体（GitHub Pages 发布的就是这个目录）
+│   ├── index.html             主页
+│   ├── tz.html / my.html      通知公告 / 资料下载
+│   ├── notice-overlay.html    下架浮层（独立文件，可整段移除）
+│   ├── mail-anim-demo.html    邮件动效演示 + dz6g-mail-anim.css
+│   ├── index.php robots.txt sitemap.xml .nojekyll
+│   ├── image/                 校园图片、校徽、设施照（14 MB）
+│   ├── dl/                    App 下载页 + 两个安装包（17 MB）
+│   ├── liuli-ui/              琉璃 UI 资源
+│   ├── moments/               校园墙存档（从论坛 SQLite 导出的静态页）
+│   ├── archive/               往期主页 v1 / v2 / v2.5 / v3 + 邮箱动画 + 旧 sitemap
+│   └── docs/                  独立的下架通知页
 │
-├── image/                  校园图片、校徽、设施照（14 MB）
-├── liuli-ui/               琉璃 UI 相关资源
-├── dl/                     App 下载页 + 安装包（16 MB）
+├── forum/                   ← Flarum 论坛的「自定义部分」
+│   ├── README.md              重装步骤 + 已归档/未归档逐项清单
+│   ├── composer.json/.lock    依赖清单（版本已锁定）
+│   ├── extensions/            自制扩展：casdoor-oauth / flarum-zh-cn / fof-js-inject
+│   ├── vendor-local/          中文语言包（官方包本地改装）
+│   ├── email-templates/       改过的邮件模板
+│   └── build-artifacts/       编译后的 forum.css / admin.css
 │
-├── moments/                校园墙存档（静态，从论坛 SQLite 导出）
-├── archive/                往期主页 v1 / v2 / v3 + 彩蛋
-├── docs/                   独立的下架通知页
-│
-├── forum/                  Flarum 论坛的「自定义部分」
-│   ├── README.md             重装步骤 + 环境说明
-│   ├── composer.json         21 个扩展清单
-│   ├── extensions/           自制扩展：casdoor-oauth / flarum-zh-cn / fof-js-inject
-│   ├── vendor-local/         中文语言包（官方包本地改装）
-│   ├── email-templates/      改过的邮件模板
-│   └── build-artifacts/      编译后的 forum.css / admin.css
-│
-├── db/                     数据库结构（只有表结构，无数据）
-│   ├── README.md             备份 / 重建命令
-│   └── schema.sqlite.sql     82 个表 / 索引 / 视图
-│
-├── apache/                 Apache 配置归档
-│   ├── site-dz6g.conf        站点 + /board /diary /mail 的子路径配置
-│   ├── php.ini.sample        PHP 8.3 配置备份
-│   └── README.md             启用步骤
-│
-└── diary/                  日记站生成脚本（页面产物含隐私，已排除）
+├── db/                      ← 数据库结构（只有表结构，无数据）
+├── apache/                  ← 服务器配置（站点 + PHP）与启用说明
+├── diary/                   ← 日记生成脚本（页面产物含隐私，不入库）
+└── .github/workflows/       ← Pages 部署（发布目录：./site）
 ```
+
+> **为什么页面都在 `site/` 里**：GitHub Pages 只发布这一个目录，仓库根目录用来放文档、配置、论坛定制这类非公开内容，互不干扰。
 
 ---
 
@@ -122,11 +116,11 @@ python3 -m http.server 8000
 
 ```
 .github/workflows/static.yml
-  → 上传整个仓库（path: '.'）
+  → 上传 ./site 目录（path: './site'）
   → GitHub Pages 构建
 ```
 
-> 想只发布某个子目录（例如只放通知页），把 `path` 改成 `'./docs'` 即可。
+> 想改发布范围，改 `.github/workflows/static.yml` 里的 `path` 即可。
 
 ---
 
