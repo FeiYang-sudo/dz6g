@@ -1,85 +1,142 @@
-<br>
-<div align="center">
+# 邓州市第六高级中学 · 官网
 
-  <img src="https://feiyang-sudo.github.io/dz6g/image/xh.jpg" width="120" alt="邓州市第六高级中学 Logo" />
-  
-  <h1>邓州市第六高级中学</h1>
-  <h3>团结・奋进・求实・创新</h3>
+学生自制的学校网站（**已归档**）。原线上站点 `dz6g.ccwu.cc` 即将停止服务，本仓库作为**完整备份 + GitHub Pages 镜像**保留全部内容。
 
-  <p>
-    <strong>河南省邓州市公办普通高级中学</strong><br>
-    坐落于湍河湿地公园河畔・人民公园东侧・环境优美・交通便利
-  </p>
+- 🌐 **镜像站**：[feiyang-sudo.github.io/dz6g](https://feiyang-sudo.github.io/dz6g/)
+- 🏫 原线上站：`dz6g.ccwu.cc`（即将下架）
+- 💬 联系：3624230684@qq.com
 
-  <p>
-    <a href="https://github.com/FeiYang-sudo/dz6g/releases">
-      <img src="https://img.shields.io/github/v/release/FeiYang-sudo/dz6g?color=6366f1&style=for-the-badge&logo=github" alt="最新版本" />
-    </a>
-    <a href="https://github.com/FeiYang-sudo/dz6g/stargazers">
-      <img src="https://img.shields.io/github/stars/FeiYang-sudo/dz6g?color=yellow&style=for-the-badge&logo=starship" alt="Stars" />
-    </a>
-    <img src="https://img.shields.io/badge/建校-1999年-blue?style=for-the-badge" alt="建校时间" />
-    <img src="https://img.shields.io/badge/学生-3800%2B-success?style=for-the-badge" alt="在校生" />
-    <img src="https://img.shields.io/badge/教学班-42个-purple?style=for-the-badge" alt="班级" />
-  </p>
+> 本仓库不含任何用户隐私数据、数据库内容或服务器凭据，见 [未包含的内容](#未包含的内容)。
 
-  <br>
+---
 
-  <img src="./image/qq.jpg" 
-       alt="学校全景" width="800" style="border-radius:16px; box-shadow: 0 8px 32px rgba(0,0,0,0.15);"/>
+## 页面
 
-</div>
+| 页面 | 路径 | 说明 |
+|---|---|---|
+| 主页 | `/index.html` | 四屏滚动：学校概况 / 办学理念 / 师资管理 / 联系 |
+| 通知公告 | `/tz.html` | 公告列表 |
+| 资料下载 | `/my.html` | 下载入口 |
+| **校园墙存档** | `/moments/` | 论坛关闭前的帖子只读快照（7 主题 + 公告） |
+| **往期回顾** | `/archive/` | 历史版本主页（v1 初代 / v2 / v3 / 邮箱动画彩蛋） |
+| App 下载 | `/dl/` | 安卓客户端下载页 |
+| 邮件动画 | `/mail-anim-demo.html` | 邮件界面的动效演示 |
+| 下架通知 | `/docs/` | 早期方案遗留的独立通知页 |
 
-<br>
+主页上的「下架浮层」由 `notice-overlay.html` 注入（用 `<!-- DZ6G-NOTICE-START/END -->` 包裹，可整段移除）。
 
-## 🏫 学校概况
+---
 
-邓州市第六高级中学创建于 **1999年**，是一所位于河南省南阳市邓州市的**公办普通高级中学**。  
-学校占地 **68亩**，建筑面积 **23000平方米**，环境优美，硬件设施齐全。
+## 目录结构
 
-- **位置**：湍河国家级湿地公园河畔，西邻邓州市人民公园，东接雷锋团展览馆  
-- **地址**：河南省南阳市邓州市雷锋东路（或北环路东侧）  
-- **校训**：团结、奋进、求实、创新  
-- **在校学生**：3800余人，42个教学班  
-- **馆藏图书**：10万余册  
-- **运动场地**：足球场、篮球场等一应俱全
+```
+.
+├── index.html              主页（含下架浮层）
+├── tz.html / my.html       公告页 / 下载页
+├── notice-overlay.html     下架浮层（独立文件）
+├── mail-anim-demo.html     邮件动效演示
+├── dz6g-mail-anim.css      上面的样式
+├── index.php robots.txt sitemap.xml
+│
+├── image/                  校园图片、校徽、设施照（14 MB）
+├── liuli-ui/               琉璃 UI 相关资源
+├── dl/                     App 下载页 + 安装包（16 MB）
+│
+├── moments/                校园墙存档（静态，从论坛 SQLite 导出）
+├── archive/                往期主页 v1 / v2 / v3 + 彩蛋
+├── docs/                   独立的下架通知页
+│
+├── forum/                  Flarum 论坛的「自定义部分」
+│   ├── README.md             重装步骤 + 环境说明
+│   ├── composer.json         21 个扩展清单
+│   ├── extensions/           自制扩展：casdoor-oauth / flarum-zh-cn / fof-js-inject
+│   ├── vendor-local/         中文语言包（官方包本地改装）
+│   ├── email-templates/      改过的邮件模板
+│   └── build-artifacts/      编译后的 forum.css / admin.css
+│
+├── db/                     数据库结构（只有表结构，无数据）
+│   ├── README.md             备份 / 重建命令
+│   └── schema.sqlite.sql     82 个表 / 索引 / 视图
+│
+├── apache/                 Apache 配置归档
+│   ├── site-dz6g.conf        站点 + /board /diary /mail 的子路径配置
+│   ├── php.ini.sample        PHP 8.3 配置备份
+│   └── README.md             启用步骤
+│
+└── diary/                  日记站生成脚本（页面产物含隐私，已排除）
+```
 
-<br>
+---
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="140">
-        <img src="https://img.shields.io/badge/环境-优美-4CAF50?style=for-the-badge" /><br>
-        <sub>湍河湿地旁</sub>
-      </td>
-      <td align="center" width="140">
-        <img src="https://img.shields.io/badge/师资-优秀-2196F3?style=for-the-badge" /><br>
-        <sub>200+教师团队</sub>
-      </td>
-      <td align="center" width="140">
-        <img src="https://img.shields.io/badge/设施-完善-FF9800?style=for-the-badge" /><br>
-        <sub>现代化教学楼</sub>
-      </td>
-    </tr>
-  </table>
-</div>
+## 技术栈
 
-<br>
+| 层 | 用什么 |
+|---|---|
+| 前端 | 纯静态 HTML + CSS + 原生 JS，无框架、无构建步骤 |
+| 字体 | 系统字体栈（PingFang SC / Microsoft YaHei） |
+| 论坛 | Flarum 2.x + SQLite + Casdoor 单点登录，挂在 `/board` |
+| Web 服务器 | Apache 2.4 + PHP 8.3-FPM，通过 Cloudflare 隧道对外 |
+| 部署 | GitHub Actions → GitHub Pages（`.github/workflows/static.yml`） |
 
-## 🚀 快速预览网站
+---
+
+## 本地预览
+
+无需构建，直接打开即可（部分相对路径在 `file://` 下正常）：
 
 ```bash
-#方法1 网址预览(点击即用)
-#https://feiyang-sudo.github.io/dz6g/index.html
+# 方式一：直接开文件
+open index.html
 
-# 本地预览（推荐使用现代浏览器）
-# 方法2：使用 VS Code + Live Server 插件打开 index.html
+# 方式二：起个静态服务（推荐，路径行为与线上一致）
+python3 -m http.server 8000
+# → http://localhost:8000
+```
 
-# 方法3：使用 Python 快速启动服务器
-python -m http.server 8000
-# 然后访问 http://localhost:8000
+## 部署
 
-# 方法4：使用 Node.js http-server
-npx http-server -p 8080
-# 访问 http://localhost:8080
+推送到 `main` 即自动发布到 GitHub Pages：
+
+```
+.github/workflows/static.yml
+  → 上传整个仓库（path: '.'）
+  → GitHub Pages 构建
+```
+
+> 想只发布某个子目录（例如只放通知页），把 `path` 改成 `'./docs'` 即可。
+
+---
+
+## 未包含的内容
+
+以下内容**有意不入库**（隐私或安全原因），都在原服务器上：
+
+| 内容 | 原因 |
+|---|---|
+| `diary/index.html` | 私人日记内容 |
+| `forum/config.php` | 含数据库账号密码 |
+| `forum/vendor/` `forum/storage/` | 第三方依赖 + 上传附件 |
+| 论坛数据库数据 | 真实用户、帖子、私信（只导出了表结构） |
+| Casdoor `client_secret` | 在后台配置中 |
+| 邮件与 SSH 凭据 | 从不入库 |
+
+`.gitignore` 已永久排除上述路径。
+
+---
+
+## 历史
+
+| 时期 | 内容 |
+|---|---|
+| 2026.07 | 初代主页（`archive/v1-初代主页.html`） |
+| 2026.08 | 第二版（`archive/v2-上传版.html`） |
+| 2026.09 | 三页改版 + 琉璃 UI + 邮件动画 + App 下载页 |
+| 2026.11 | 校园墙存档、往期回顾、下架通知、论坛与配置归档 |
+
+---
+
+## 许可
+
+页面内容（文字、图片）版权归原作者所有，仅用于学校展示；代码部分可自由参考。
+
+**本项目不是学校官方页面**，由学生个人开发与维护。
