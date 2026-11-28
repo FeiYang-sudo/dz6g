@@ -45,3 +45,29 @@ cd /var/www/flarum && php flarum cache:clear
 - Flarum 2.x · PHP 8.3 · MySQL
 - 跑在 Apache 子路径 `/board`（见官网仓库根目录的 Apache 配置说明）
 - 登录走 Casdoor SSO（`client_id=68cbaa8b0612ec4de274`）
+
+## 已归档 vs 未归档（逐项）
+
+| 项 | 状态 | 说明 |
+|---|---|---|
+| `extensions/`（3 个自制扩展）| ✅ 已归档 | 源码完整 |
+| `vendor-local/flarum-zh-cn`（第二份语言包）| ✅ 已归档 | |
+| `email-templates/`（改过的邮件模板）| ✅ 已归档 | html + plain 两套 |
+| `composer.json` + **`composer.lock`** | ✅ 已归档 | 依赖版本可精确复现 |
+| `build-artifacts/*.css` | ✅ 已归档 | 编译后的样式 |
+| `public/assets/*.js` 编译产物 | ⭕ 未归档 | 可由扩展源码重新编译 |
+| `vendor/` 第三方依赖 | ⭕ 未归档 | `composer install` 按 lock 装回 |
+| `storage/less` `storage/cache` | ⭕ 未归档 | 编译缓存 |
+| `storage/flarum.db.sqlite` | ❌ 不上传 | **真实用户/帖子数据** |
+| `config.php` / `.env` | ❌ 不上传 | **数据库凭据 / APP_KEY** |
+| `storage/alipay_*.pem` | ❌ 绝不上传 | **支付私钥** |
+
+### 重建时必须自己准备的
+
+```bash
+composer install --no-dev          # 1. 依赖（版本由 composer.lock 锁定）
+cp <备份>/config.php .              # 2. 配置
+cp <备份>/.env .
+cp <备份>/flarum.db.sqlite storage/ # 3. 数据库
+php flarum cache:clear && php flarum assets:publish   # 4. 重建资源
+```
