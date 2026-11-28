@@ -37,8 +37,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # 下架通知模式：只发布 docs/ (通知页)
-          # 恢复上线时改回 path: '.'
-          path: '.'
+          # 恢复上线时改回 path: './site'
+          path: './site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
